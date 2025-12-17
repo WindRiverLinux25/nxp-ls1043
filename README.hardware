@@ -92,3 +92,11 @@ LS1043A rev1.0:
 	BootLoader:             U-Boot
 	BootLoader Version:     U-Boot 2024.04+fsl+ge3219a5a+p0 (Feb 18 2025 - 04:03:02 +0000)
 	FMAN Firmware:          106.4.18
+
+4.2 RTC wake alarm support
+--------------------------
+
+The default rtc0 (PCF85263ATT) doesn't support wake alarm functionality
+because its INTA (interrupt/clock output) pin is not connected to an IRQ
+on the LS1043A reference board. Use rtc1 (FTM) as the wake source if wake
+alarm functionality is required.
